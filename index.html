@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b27">
+  <title>Civil Engineering Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Civil Engineering Calculator</h1>
+      <nav aria-label="Calculators">
+        <a href="#slope">Slope</a>
+        <a href="#area">Area</a>
+        <a href="#conversion">Unit conversion</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="slope">
+      <h2>Slope</h2>
+      <p>Enter rise and horizontal run in the same unit. Use a negative rise for a downhill slope.</p>
+      <form id="slope-form">
+        <label>Rise<input name="rise" type="number" step="any" required value="10"></label>
+        <label>Horizontal run<input name="run" type="number" step="any" min="0" required value="1"></label>
+        <button>Calculate slope</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <section id="area">
+      <h2>Area</h2>
+      <p>Enter dimensions in meters to get square meters.</p>
+      <form id="area-form">
+        <label>Shape<select name="shape"><option value="rectangle">Rectangle</option><option value="triangle">Triangle</option><option value="circle">Circle</option></select></label>
+        <label><span id="first-dimension">Length (m)</span><input name="first" type="number" step="any" min="0" required value="10"></label>
+        <label id="second-label"><span id="second-dimension">Width (m)</span><input name="second" type="number" step="any" min="0" required value="12"></label>
+        <button>Calculate area</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <section id="conversion">
+      <h2>Unit conversion</h2>
+      <form id="unit-form">
+        <label>Quantity<select name="quantity"><option value="length">Length</option><option value="area">Area</option><option value="volume">Volume</option></select></label>
+        <label>Value<input name="amount" type="number" step="any" required value="1"></label>
+        <label>From<select name="from"></select></label>
+        <label>To<select name="to"></select></label>
+        <button>Convert units</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
